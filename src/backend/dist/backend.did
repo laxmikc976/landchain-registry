@@ -1,0 +1,153 @@
+type UserRole = 
+ variant {
+   Admin;
+   User;
+ };
+type UserId = principal;
+type User = 
+ record {
+   email: text;
+   id: UserId;
+   name: text;
+   "principal": principal;
+   role: UserRole;
+ };
+type TransactionStatus = 
+ variant {
+   Confirmed;
+   Pending;
+   Rejected;
+ };
+type TransactionId = text;
+type Transaction = 
+ record {
+   blockHash: text;
+   blockIndex: BlockIndex;
+   fromOwner: UserId;
+   id: TransactionId;
+   landId: LandId;
+   status: TransactionStatus;
+   toOwner: UserId;
+   transactionDate: Timestamp;
+ };
+type Timestamp = int;
+type Result_4 = 
+ variant {
+   err: Error;
+   ok: Permission;
+ };
+type Result_3 = 
+ variant {
+   err: Error;
+   ok: LandRecord;
+ };
+type Result_2 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result_1 = 
+ variant {
+   err: Error;
+   ok: User;
+ };
+type Result = 
+ variant {
+   err: Error;
+   ok: Transaction;
+ };
+type Permission = 
+ record {
+   accessLevel: text;
+   grantedAt: Timestamp;
+   grantedBy: UserId;
+   landId: LandId;
+   userId: UserId;
+ };
+type LandStatus = 
+ variant {
+   Active;
+   Disputed;
+   Pending;
+   Transferred;
+ };
+type LandRecord = 
+ record {
+   area: float64;
+   documentUrl: text;
+   id: LandId;
+   imageUrl: text;
+   latitude: float64;
+   location: text;
+   longitude: float64;
+   ownerId: UserId;
+   ownerName: text;
+   price: float64;
+   registeredAt: Timestamp;
+   status: LandStatus;
+ };
+type LandInput = 
+ record {
+   area: float64;
+   documentUrl: text;
+   id: LandId;
+   imageUrl: text;
+   latitude: float64;
+   location: text;
+   longitude: float64;
+   ownerName: text;
+   price: float64;
+ };
+type LandId = text;
+type Error = 
+ variant {
+   AlreadyExists;
+   BlockchainError: text;
+   InvalidInput: text;
+   NotFound;
+   Unauthorized;
+ };
+type ChainStatus = 
+ record {
+   isValid: bool;
+   lastBlockHash: text;
+   pendingTransactions: nat;
+   totalBlocks: nat;
+ };
+type BlockIndex = nat;
+type BlockData = 
+ record {
+   action: text;
+   fromOwner: text;
+   landId: LandId;
+   timestamp: Timestamp;
+   toOwner: text;
+   transactionId: TransactionId;
+ };
+type Block = 
+ record {
+   data: BlockData;
+   hash: text;
+   index: BlockIndex;
+   previousHash: text;
+   timestamp: Timestamp;
+ };
+service : {
+  getAllLands: () -> (vec LandRecord) query;
+  getBlockchainStatus: () -> (ChainStatus) query;
+  getBlocks: () -> (vec Block) query;
+  getLandById: (id: LandId) -> (opt LandRecord) query;
+  getPermissions: (landId: LandId) -> (vec Permission) query;
+  getTransactionHistory: () -> (vec Transaction) query;
+  getTransactionsByLand: (landId: LandId) -> (vec Transaction) query;
+  getUserRole: (userId: UserId) -> (opt UserRole);
+  grantPermission: (userId: UserId, landId: LandId, accessLevel: text) ->
+   (Result_4);
+  registerLand: (input: LandInput) -> (Result_3);
+  revokePermission: (userId: UserId, landId: LandId) -> (Result_2);
+  searchLands: (searchQuery: text) -> (vec LandRecord) query;
+  setUserRole: (userId: UserId, role: UserRole) -> (Result_1);
+  transferOwnership: (landId: LandId, newOwnerId: UserId, newOwnerName:
+   text) -> (Result);
+  upsertUser: (name: text, email: text) -> (User);
+}

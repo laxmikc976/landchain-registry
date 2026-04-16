@@ -1,0 +1,23 @@
+{
+  "overview": "A blockchain-based land record management system where users can register land parcels, transfer ownership, and view an immutable blockchain ledger of all transactions. Features role-based access for admins and users, land image/document uploads, and a full blockchain status dashboard.",
+  "features": [
+    "Land registration with images and documents",
+    "Blockchain-recorded ownership transfers",
+    "Searchable land registry",
+    "Block viewer with transaction history",
+    "Role-based access (Admin/User)",
+    "Blockchain status dashboard",
+    "Responsive indigo/cyan UI",
+    "Map-based land location display"
+  ],
+  "category": "business",
+  "tags": [
+    "blockchain",
+    "land-registry",
+    "real-estate",
+    "ownership-transfer",
+    "web3",
+    "government"
+  ],
+  "last_updated": "2026-04-16T12:25:46.870Z"
+}

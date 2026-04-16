@@ -1,0 +1,102 @@
+// Version: 1.0.0
+type BlockData__703039869 =
+  {
+    action : Text;
+    fromOwner : Text;
+    landId : LandId__295352858;
+    timestamp : Timestamp__301639476;
+    toOwner : Text;
+    transactionId : TransactionId__138870153
+  };
+type BlockIndex__308252785 = Nat;
+type Block__717931479 =
+  {
+    data : BlockData__703039869;
+    hash : Text;
+    index : BlockIndex__308252785;
+    previousHash : Text;
+    timestamp : Timestamp__301639476
+  };
+type LandId__295352858 = Text;
+type LandRecord__289622129 =
+  {
+    area : Float;
+    documentUrl : Text;
+    id : LandId__295352858;
+    imageUrl : Text;
+    latitude : Float;
+    location : Text;
+    longitude : Float;
+    ownerId : UserId__158757552;
+    ownerName : Text;
+    price : Float;
+    registeredAt : Timestamp__301639476;
+    status : LandStatus__137915025
+  };
+type LandStatus__137915025 = {#Active; #Disputed; #Pending; #Transferred};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Permission__971241806 =
+  {
+    accessLevel : Text;
+    grantedAt : Timestamp__301639476;
+    grantedBy : UserId__158757552;
+    landId : LandId__295352858;
+    userId : UserId__158757552
+  };
+type Timestamp__301639476 = Int;
+type TransactionId__138870153 = Text;
+type TransactionStatus__510228380 = {#Confirmed; #Pending; #Rejected};
+type Transaction__524338684 =
+  {
+    blockHash : Text;
+    blockIndex : BlockIndex__308252785;
+    fromOwner : UserId__158757552;
+    id : TransactionId__138870153;
+    landId : LandId__295352858;
+    status : TransactionStatus__510228380;
+    toOwner : UserId__158757552;
+    transactionDate : Timestamp__301639476
+  };
+type UserId__158757552 = Principal;
+type UserRole__887406725 = {#Admin; #User};
+type User__933515552 =
+  {
+    email : Text;
+    id : UserId__158757552;
+    name : Text;
+    principal : Principal;
+    role : UserRole__887406725
+  };
+actor {
+  stable chain :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Block__717931479]];
+      var elementIndex : Nat__490723111
+    };
+  stable lands :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LandRecord__289622129]];
+      var elementIndex : Nat__490723111
+    };
+  stable permissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Permission__971241806]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__524338684]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__933515552]];
+      var elementIndex : Nat__490723111
+    }
+};
